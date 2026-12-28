@@ -1,0 +1,35 @@
+Partita: Milan-Inter
+Data: 2026-12-28
+Casa: Milan
+Fuori: Inter
+Giocatori casa:
+1 Portiere
+4 Difensore 1
+5 Difensore 2
+6 Difensore 3
+7 Difensore 4
+8 Centrocampista 1
+9 Centrocampista 2
+10 Centrocampista 3
+11 Attaccante 1
+12 Attaccante 2
+13 Attaccante 3
+Giocatori fuori:
+1 Portiere
+2 Difensore 1
+3 Difensore 2
+4 Difensore 3
+5 Difensore 4
+6 Centrocampista 1
+7 Centrocampista 2
+8 Centrocampista 3
+9 Attaccante 1
+10 Attaccante 2
+11 Attaccante 3
+Eventi:
+12:30 Gol
+45:00 Tackle
+67:15 Passaggio chiave
+Tagli:
+00:10 - 00:25
+01:05 - 01:20
