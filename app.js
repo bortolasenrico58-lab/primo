@@ -61,6 +61,7 @@ const state = {
   clips: [],
   events: [],
   cutStart: null,
+  uploadedVideo: null,
   lineMode: false,
   dashed: false,
   selectedPlayers: {
@@ -244,7 +245,7 @@ function renderClips() {
     return;
   }
   clipList.innerHTML = state.clips
-    .map((clip, index) => `<li>Clip ${index + 1}: ${formatTime(clip.start)} – ${formatTime(clip.end)}</li>`)
+    .map((clip, index) => `<li>Clip ${index + 1}: ${formatTime(clip.start)} – ${formatTime(clip.end)}${clip.path ? ` · ${escapeHtml(clip.path)}` : ''}</li>`)
     .join('');
 }
 
@@ -331,14 +332,28 @@ matchForm.addEventListener('submit', event => {
   renderPitch();
 });
 
-videoInput.addEventListener('change', () => {
+videoInput.addEventListener('change', async () => {
   const file = videoInput.files[0];
   if (!file) return;
+  state.uploadedVideo = null;
+  state.cutStart = null;
   const previousSrc = videoPlayer.getAttribute('src');
   if (previousSrc?.startsWith('blob:')) URL.revokeObjectURL(previousSrc);
   videoPlayer.src = URL.createObjectURL(file);
   videoPlayer.load();
-  cutStatus.textContent = `Video caricato: ${file.name}`;
+  cutStatus.textContent = `Caricamento video: ${file.name}`;
+  try {
+    const response = await fetch(`/api/upload?name=${encodeURIComponent(file.name)}`, {
+      method: 'POST',
+      body: file
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'Errore upload');
+    state.uploadedVideo = data.video;
+    cutStatus.textContent = `Video pronto per il taglio: ${file.name}`;
+  } catch (error) {
+    cutStatus.textContent = `Errore upload: ${error.message}. Avvia il server con py server.py.`;
+  }
 });
 
 videoPlayer.addEventListener('loadedmetadata', () => {
@@ -368,7 +383,7 @@ document.getElementById('cut-start').addEventListener('click', () => {
   cutStatus.textContent = `Inizio taglio: ${formatTime(state.cutStart)}`;
 });
 
-document.getElementById('cut-end').addEventListener('click', () => {
+document.getElementById('cut-end').addEventListener('click', async () => {
   if (!hasVideo() || state.cutStart === null) {
     cutStatus.textContent = 'Imposta prima l’inizio taglio.';
     return;
@@ -378,10 +393,30 @@ document.getElementById('cut-end').addEventListener('click', () => {
     cutStatus.textContent = 'Il fine taglio deve essere dopo l’inizio.';
     return;
   }
-  state.clips.push({ start: state.cutStart, end });
-  state.cutStart = null;
-  cutStatus.textContent = 'Taglio manuale aggiunto all’elenco.';
-  renderClips();
+  if (!state.uploadedVideo) {
+    cutStatus.textContent = 'Video non ancora pronto per il taglio.';
+    return;
+  }
+  cutStatus.textContent = 'Salvataggio clip...';
+  try {
+    const response = await fetch('/api/clip', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        video: state.uploadedVideo,
+        start: state.cutStart,
+        end
+      })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'Errore salvataggio');
+    state.clips.push({ start: state.cutStart, end, path: data.path });
+    state.cutStart = null;
+    cutStatus.textContent = `Clip salvato: ${data.path}`;
+    renderClips();
+  } catch (error) {
+    cutStatus.textContent = `Errore: ${error.message}`;
+  }
 });
 
 document.getElementById('clear-cuts').addEventListener('click', () => {
