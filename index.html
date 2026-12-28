@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scouting calcistico - Prototipo Linux</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Scouting calcistico</h1>
+    <p>Prototipo locale per Linux</p>
+  </header>
+
+  <main>
+    <section class="match-panel" aria-labelledby="match-title">
+      <h2 id="match-title">Partita</h2>
+      <form id="match-form">
+        <label>Squadra di casa
+          <input id="home-team" name="homeTeam" required>
+        </label>
+        <label>Squadra fuori
+          <input id="away-team" name="awayTeam" required>
+        </label>
+        <label>Data
+          <input id="match-date" name="matchDate" type="date" required>
+        </label>
+        <button type="submit">Salva partita</button>
+      </form>
+      <p id="match-summary" class="muted">Nessuna partita salvata.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="video-column">
+        <h2>Video partita</h2>
+        <input id="video-input" type="file" accept="video/*">
+        <video id="video-player" controls preload="metadata"></video>
+        <div class="video-controls">
+          <button id="back-10" type="button">−10 s</button>
+          <button id="back-5" type="button">−5 s</button>
+          <button id="forward-5" type="button">+5 s</button>
+          <button id="forward-10" type="button">+10 s</button>
+        </div>
+        <div class="cut-controls">
+          <button id="cut-start" type="button">Inizio taglio</button>
+          <button id="cut-end" type="button">Fine taglio</button>
+          <button id="clear-cuts" type="button">Cancella tagli</button>
+        </div>
+        <p id="cut-status" class="muted">Carica un video per iniziare.</p>
+        <ol id="clip-list" class="clip-list"></ol>
+      </div>
+
+      <aside class="side-column">
+        <section class="pitch-panel" aria-labelledby="pitch-title">
+          <h2 id="pitch-title">Formazioni</h2>
+          <div class="lineup-inputs">
+            <label>Squadra di casa
+              <textarea id="home-lineup" rows="5"></textarea>
+            </label>
+            <label>Squadra fuori
+              <textarea id="away-lineup" rows="5"></textarea>
+            </label>
+          </div>
+          <div id="pitch" class="pitch"></div>
+          <p id="pitch-status" class="muted">Inserisci una riga per giocatore: numero e nome.</p>
+        </section>
+
+        <section class="toolbar-panel" aria-labelledby="toolbar-title">
+          <h2 id="toolbar-title">Pulsantiera</h2>
+          <div class="button-grid">
+            <button type="button" data-action="phase-defensive">Fase difensiva</button>
+            <button type="button" data-action="phase-offensive">Fase offensiva</button>
+            <button type="button" data-action="team-line">Linea di reparto</button>
+            <button type="button" data-action="spotlight">Faretto</button>
+            <button type="button" data-action="dashed-line">Linea tratteggiata</button>
+            <button type="button" data-action="player-circle">Cerchio giocatore</button>
+          </div>
+          <div id="tag-toolbar" class="button-grid" aria-label="Tag automatici"></div>
+        </section>
+
+        <section class="report-panel" aria-labelledby="report-title">
+          <h2 id="report-title">Report</h2>
+          <button id="generate-report" type="button">Genera report</button>
+          <button id="print-report" type="button">Stampa / PDF</button>
+          <div id="report-content" class="report-content"></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="timeline-panel" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Timeline</h2>
+      <input id="timeline-slider" type="range" min="0" max="100" value="0" step="0.1">
+      <div id="timeline-markers" class="timeline-markers"></div>
+      <table id="events-table">
+        <thead>
+          <tr><th>Tempo</th><th>Evento</th><th>Azione</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prototipo locale: tracking automatico e taglio MP4 richiedono integrazioni successive.</p>
+  </footer>
+</body>
+</html>
