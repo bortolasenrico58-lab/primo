@@ -138,8 +138,7 @@ button.active {
 
 .video-column,
 .side-column > section,
-.timeline-panel,
-.toolbar-panel {
+.timeline-panel {
   background: var(--panel);
   border: 1px solid var(--panel-2);
   border-radius: 12px;

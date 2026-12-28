@@ -63,7 +63,6 @@ const state = {
   cutStart: null,
   lineMode: false,
   dashed: false,
-  unitLine: null,
   selectedPlayers: {
     home: [],
     away: []
@@ -220,32 +219,6 @@ function createPitch(teamKey, teamName) {
       class: state.dashed ? 'dashed' : ''
     }));
   }
-
-  const unitRanges = {
-    defense: [1, 4],
-    midfield: [5, 7],
-    attack: [8, 10]
-  };
-  const rangesToDraw = state.unitLine === 'all'
-    ? Object.values(unitRanges)
-    : state.unitLine
-      ? [unitRanges[state.unitLine]]
-      : [];
-
-  rangesToDraw.forEach(([start, end]) => {
-    if (players.length <= end) return;
-    for (let index = start + 1; index <= end; index += 1) {
-      const from = POSITIONS[index - 1];
-      const to = POSITIONS[index];
-      svg.appendChild(svgElement('line', {
-        x1: from.x,
-        y1: from.y,
-        x2: to.x,
-        y2: to.y,
-        class: state.dashed ? 'dashed' : ''
-      }));
-    }
-  });
 
   return svg;
 }
@@ -429,12 +402,10 @@ document.querySelectorAll('[data-action]').forEach(button => {
     }
     if (action === 'team-line') {
       state.lineMode = !state.lineMode;
-      state.unitLine = state.lineMode ? 'all' : null;
       button.classList.toggle('active', state.lineMode);
       pitchStatus.textContent = state.lineMode
         ? 'Clicca i giocatori sul campetto per connetterli.'
         : 'Inserisci una riga per giocatore: numero e nome.';
-      renderPitch();
       return;
     }
     if (action === 'dashed-line') {
@@ -443,21 +414,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
       renderPitch();
       return;
     }
-    if (action === 'continuous-line') {
-      state.dashed = false;
-      renderPitch();
-      addEvent('Linea continua', 'Annotazione');
-      return;
-    }
-    if (action === 'line-defense' || action === 'line-midfield' || action === 'line-attack') {
-      const unit = action === 'line-defense' ? 'defense' : action === 'line-midfield' ? 'midfield' : 'attack';
-      const label = action === 'line-defense' ? 'Linea difesa' : action === 'line-midfield' ? 'Linea centrocampo' : 'Linea attacco';
-      state.unitLine = unit;
-      renderPitch();
-      addEvent(label, 'Annotazione');
-      return;
-    }
-    if (action === 'spotlight') addEvent('Faretto dall’alto', 'Annotazione');
+    if (action === 'spotlight') addEvent('Faretto', 'Annotazione');
     if (action === 'player-circle') addEvent('Cerchio giocatore', 'Annotazione');
   });
 });

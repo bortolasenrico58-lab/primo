@@ -22,7 +22,6 @@ Apri poi il browser su `http://localhost:8000`.
 - Caricamento di un video locale nel player HTML5.
 - Pulsanti di salto di 5 e 10 secondi.
 - Timeline con slider e marker degli eventi.
-- Pulsantiera sotto la timeline con faretto dall’alto, linee e linee di reparto.
 - Tag manuali dalla pulsantiera.
 - Tagli video manuali con inizio e fine, salvati come metadati nell’elenco.
 - Campetto con formazione di entrambe le squadre, palline, nomi e numeri di maglia.

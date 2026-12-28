@@ -66,6 +66,19 @@
           <p id="pitch-status" class="muted">Inserisci una riga per giocatore: numero e nome.</p>
         </section>
 
+        <section class="toolbar-panel" aria-labelledby="toolbar-title">
+          <h2 id="toolbar-title">Pulsantiera</h2>
+          <div class="button-grid">
+            <button type="button" data-action="phase-defensive">Fase difensiva</button>
+            <button type="button" data-action="phase-offensive">Fase offensiva</button>
+            <button type="button" data-action="team-line">Linea di reparto</button>
+            <button type="button" data-action="spotlight">Faretto</button>
+            <button type="button" data-action="dashed-line">Linea tratteggiata</button>
+            <button type="button" data-action="player-circle">Cerchio giocatore</button>
+          </div>
+          <div id="tag-toolbar" class="button-grid" aria-label="Tag automatici"></div>
+        </section>
+
         <section class="report-panel" aria-labelledby="report-title">
           <h2 id="report-title">Report</h2>
           <button id="generate-report" type="button">Genera report</button>
@@ -85,23 +98,6 @@
         </thead>
         <tbody></tbody>
       </table>
-    </section>
-
-    <section class="toolbar-panel" aria-labelledby="toolbar-title">
-      <h2 id="toolbar-title">Annotazioni</h2>
-      <div class="button-grid">
-        <button type="button" data-action="phase-defensive">Fase difensiva</button>
-        <button type="button" data-action="phase-offensive">Fase offensiva</button>
-        <button type="button" data-action="team-line">Linea di reparto</button>
-        <button type="button" data-action="spotlight">Faretto dall’alto</button>
-        <button type="button" data-action="dashed-line">Linea tratteggiata</button>
-        <button type="button" data-action="continuous-line">Linea continua</button>
-        <button type="button" data-action="line-defense">Linea difesa</button>
-        <button type="button" data-action="line-midfield">Linea centrocampo</button>
-        <button type="button" data-action="line-attack">Linea attacco</button>
-        <button type="button" data-action="player-circle">Cerchio giocatore</button>
-      </div>
-      <div id="tag-toolbar" class="button-grid" aria-label="Tag automatici"></div>
     </section>
   </main>
 
